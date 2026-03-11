@@ -1,4 +1,4 @@
-path: ./data
+path: C:/Users/dhdae/PycharmProjects/PythonProject1/project/data/processed
 train: images/train
 val: images/val
 test: images/test
