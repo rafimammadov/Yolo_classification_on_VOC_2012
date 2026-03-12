@@ -1,0 +1,17 @@
+# Core training/evaluation
+ultralytics>=8.0.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Data & utilities
+numpy>=1.23.0
+pandas>=1.5.0
+
+# Visualization / notebook runtime (Ultralytics plots + Jupyter)
+matplotlib>=3.7.0
+opencv-python>=4.7.0
+Pillow>=9.5.0
+PyYAML>=6.0
+tqdm>=4.64.0
+ipython>=8.0.0
+jupyter>=1.0.0

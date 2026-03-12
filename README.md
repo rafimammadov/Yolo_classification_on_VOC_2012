@@ -367,6 +367,24 @@ Because the project was executed on a CPU-only laptop, these inference times are
 
 ## 12. Evaluation Metric Interpretation
 
+### Overall
+| Split | Images | Instances | Precision (P) | Recall (R) | F1 | mAP@0.5 | mAP@0.5:0.95 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| all | 15 | 26 | 0.944 | 0.816 | 0.8753 | 0.908 | 0.698 |
+
+### Per-class
+| Class | Images | Instances | Precision (P) | Recall (R) | F1 | mAP@0.5 | mAP@0.5:0.95 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| car | 2 | 3 | 0.941 | 1.000 | 0.9696 | 0.995 | 0.963 |
+| bus | 7 | 10 | 1.000 | 0.562 | 0.7196 | 0.789 | 0.473 |
+| motorbike | 2 | 3 | 0.910 | 1.000 | 0.9529 | 0.995 | 0.770 |
+| bicycle | 6 | 10 | 0.927 | 0.700 | 0.7977 | 0.855 | 0.585 |
+
+### Speed (per image)
+- preprocess: 2.3 ms  
+- inference: 85.0 ms  
+- postprocess: 0.5 ms
+
 ### mAP@0.5
 
 **mAP@0.5 = 0.9085** means the detector performs strongly when a predicted box is considered correct at IoU ≥ 0.5. This is the most readable summary metric for general detection quality.
@@ -394,6 +412,40 @@ The combination of:
 
 suggests that the model is already reliable as a lightweight detector, but localization strictness and object recovery can still improve further.
 
+## Per-class interpretation (test set)
+
+### Car
+- **Metrics:** P=0.941, R=1.000, mAP@0.5=0.995, mAP@0.5:0.95=0.963  
+- **Interpretation:** Best-performing class overall on this test split.
+- **Why:** Cars have a stable, distinctive shape and appear frequently in road scenes, making them easier to learn and detect.
+- **Note:** The test set contains only **3 car instances**, so these results may be optimistic and less statistically stable.
+
+### Bus
+- **Metrics:** P=1.000, R=0.562, mAP@0.5=0.789, mAP@0.5:0.95=0.473  
+- **Interpretation:** Very conservative detector for buses.
+- **Explanation:** Precision of **1.0** means when the model predicts “bus,” it is correct; recall of **0.562** means it misses many true buses.
+- **Possible reasons:**
+  - buses are partially visible or occluded in traffic scenes
+  - some buses resemble large vans/trucks from certain angles
+  - the confidence threshold can filter borderline bus detections
+- **README-ready takeaway:** *Bus has high precision but low recall → the model avoids false positives but misses some true buses.*
+
+### Motorbike
+- **Metrics:** P=0.910, R=1.000, mAP@0.5=0.995, mAP@0.5:0.95=0.770  
+- **Interpretation:** Strong detection and good localization for motorbikes on this test split.
+- **Why this can happen:**
+  - the motorbikes in the test set may be clear, large, and visually easy
+  - the model may have learned the motorbike structure well from the available annotations
+- **Note:** The test set contains only **3 motorbike instances**, so these results may vary with different test sampling.
+
+### Bicycle
+- **Metrics:** P=0.927, R=0.700, mAP@0.5=0.855, mAP@0.5:0.95=0.585  
+- **Interpretation:** Good precision, moderate recall; localization drops under stricter IoU thresholds.
+- **Why bicycles are harder:**
+  - thin geometry (frame/spokes) makes tight box placement difficult
+  - frequent partial occlusion (riders/vehicles)
+  - bicycles often appear smaller or farther from the camera
+- **README-ready takeaway:** *Bicycles are the hardest geometry; the model misses some instances and predicted boxes are less tight under strict IoU.*
 ## 13. Graphs and Visual Analysis
 
 ### Precision–Recall curve
